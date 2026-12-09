@@ -1,0 +1,88 @@
+/* AROVIA PHARMA | Shared visual system
+   One design language across Home, About, Products and Contact.
+*/
+:root{
+  --black:#03090e;
+  --dark:#06141d;
+  --dark-2:#0a202d;
+  --navy:#0A2540;
+  --teal:#005B60;
+  --teal-dark:#00484d;
+  --cyan:#00B4D8;
+  --mint:#9BD8CE;
+  --white:#ffffff;
+  --ice:#F3FAFB;
+  --soft:#e8f2f4;
+  --text:#12384f;
+  --muted:#69808b;
+  --line:rgba(9,42,61,.12);
+  --dark-line:rgba(255,255,255,.10);
+  --ease:cubic-bezier(.2,.75,.2,1);
+  --container:min(1240px,88vw);
+}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",sans-serif}
+h1,h2,h3,h4,.hero-title,.hero-copy h1{font-family:"Manrope",sans-serif}
+a,button{ -webkit-tap-highlight-color:transparent }
+:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+::selection{background:var(--cyan);color:#fff}
+
+/* Shared navigation polish, regardless of the original page class names. */
+.navbar,.nav{
+  transition:background .35s ease,border-color .35s ease,padding .35s ease;
+}
+.navbar.scrolled,.nav.scrolled{
+  background:rgba(6,20,29,.84)!important;
+  border-bottom:1px solid rgba(155,216,206,.16)!important;
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+}
+.nav-links a{transition:color .25s ease,opacity .25s ease}
+.nav-links a:hover{color:var(--mint)!important}
+.nav-links a::after{background:linear-gradient(90deg,var(--cyan),var(--mint))!important}
+
+/* Molecular atmosphere for the hero areas. Kept lightweight and CSS-only. */
+.hero,.contact-hero{
+  isolation:isolate;
+  background-color:var(--black);
+}
+.hero::after,.contact-hero::before{
+  pointer-events:none;
+}
+.hero .hero-content,.hero-inner,.contact-hero .hero-inner{z-index:2}
+.hero-visual,.hero-visual *,.hero-orb,.orbit{will-change:transform}
+.orbit,.hero-orb{border-color:rgba(155,216,206,.2)!important}
+.orbit::before,.orbit::after,.hero-orb-dot,.hero-node{
+  background:var(--cyan)!important;
+  box-shadow:0 0 22px rgba(0,180,216,.65)!important;
+}
+.hero-logo,.hero-mark,.hero-core{
+  box-shadow:0 0 90px rgba(0,180,216,.18),0 0 0 1px rgba(155,216,206,.16);
+}
+
+/* Consistent buttons and cards. */
+.button-primary,.btn-primary,.nav-contact:hover{
+  background:linear-gradient(115deg,var(--teal),var(--cyan))!important;
+  border-color:transparent!important;
+}
+.button-primary:hover,.btn-primary:hover{box-shadow:0 18px 48px rgba(0,180,216,.25)}
+.contact-card,.product-card,.value-card,.feature-card{
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .35s ease;
+}
+.contact-card:hover,.product-card:hover,.value-card:hover,.feature-card:hover{
+  border-color:rgba(0,180,216,.28);
+}
+
+/* A shared, quiet section divider language. */
+.section-label,.eyebrow{letter-spacing:.2em}
+.section-label::before{background:linear-gradient(90deg,var(--teal),var(--cyan))}
+
+/* Respect visitors who prefer reduced motion. */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
