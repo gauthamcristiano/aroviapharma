@@ -86,3 +86,15 @@ a,button{ -webkit-tap-highlight-color:transparent }
     transition-duration:.01ms!important;
   }
 }
+
+
+/* Shared entrance motion */
+.arovia-motion-ready{
+  opacity:.01;
+  transform:translateY(22px);
+  transition:opacity .75s cubic-bezier(.2,.75,.2,1),transform .75s cubic-bezier(.2,.75,.2,1);
+}
+.arovia-motion-ready.arovia-in-view{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .arovia-motion-ready{opacity:1;transform:none}
+}
