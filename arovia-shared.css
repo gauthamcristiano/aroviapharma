@@ -217,3 +217,146 @@ a,button{ -webkit-tap-highlight-color:transparent }
   #home .hero-visual{width:340px;height:340px;right:-185px;top:68%;opacity:.42}
   #home .hero-logo{width:118px;height:118px;padding:18px}
 }
+
+
+/* =========================================================
+   ABOUT | Purpose-led scientific storytelling
+   ========================================================= */
+body:has(.hero-grid) .hero,
+body:has(.principle-grid) .hero{
+  background:
+    radial-gradient(circle at 78% 36%,rgba(0,180,216,.17),transparent 28%),
+    radial-gradient(circle at 10% 90%,rgba(0,91,96,.26),transparent 35%),
+    linear-gradient(135deg,#03090e,#0A2540 70%,#06141d)!important;
+}
+body:has(.hero-grid) .hero-title{
+  background:linear-gradient(105deg,#fff 12%,#9BD8CE 68%,#00B4D8);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+body:has(.principle-grid) .principle-grid,
+body:has(.mission-grid) .mission-grid{gap:18px}
+body:has(.principle-grid) .principle-grid>*,
+body:has(.mission-grid) .mission-card,
+body:has(.value-list) .value{
+  border:1px solid rgba(0,180,216,.13);
+  border-radius:22px;
+  background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+  box-shadow:0 20px 55px rgba(3,9,14,.08);
+}
+body:has(.value-list) .value{padding:26px}
+body:has(.future) .future{
+  background:
+    radial-gradient(circle at 70% 45%,rgba(0,180,216,.16),transparent 28%),
+    linear-gradient(120deg,#06141d,#0A2540)!important;
+}
+body:has(.cta) .cta{
+  background:linear-gradient(115deg,#005B60,#0A2540 58%,#06141d)!important;
+}
+
+/* =========================================================
+   PRODUCTS | Clear catalogue hierarchy and product focus
+   ========================================================= */
+body:has(.portfolio) .hero{
+  background:
+    radial-gradient(circle at 78% 35%,rgba(0,180,216,.19),transparent 30%),
+    linear-gradient(130deg,#03090e,#0A2540 68%,#06141d)!important;
+}
+body:has(.portfolio) .hero h1,
+body:has(.portfolio) .hero-title{
+  color:#fff;
+  text-wrap:balance;
+}
+body:has(.portfolio) .hero h1 span,
+body:has(.portfolio) .hero-title span{
+  color:#9BD8CE;
+}
+body:has(.portfolio) .stats{
+  background:linear-gradient(90deg,#071b2b,#0A2540,#071b2b);
+  border-block:1px solid rgba(155,216,206,.12);
+}
+body:has(.portfolio) .stat-number{color:#9BD8CE}
+body:has(.portfolio) .portfolio{background:var(--ice)}
+body:has(.portfolio) .category{
+  padding-block:clamp(54px,7vw,90px);
+}
+body:has(.portfolio) .category:nth-of-type(even){
+  background:linear-gradient(180deg,#fff,#F3FAFB);
+}
+body:has(.portfolio) .category-title{
+  color:var(--navy);
+}
+body:has(.portfolio) .product-card{
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(10,37,64,.09);
+  border-radius:22px;
+  background:#fff;
+  box-shadow:0 14px 45px rgba(10,37,64,.055);
+}
+body:has(.portfolio) .product-card::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:3px;
+  background:linear-gradient(90deg,var(--teal),var(--cyan),var(--mint));
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .4s ease;
+}
+body:has(.portfolio) .product-card:hover::before{transform:scaleX(1)}
+body:has(.portfolio) .product-card:hover{
+  transform:translateY(-7px);
+  border-color:rgba(0,180,216,.28);
+  box-shadow:0 25px 65px rgba(10,37,64,.12);
+}
+body:has(.portfolio) .product-card img{
+  transition:transform .55s cubic-bezier(.2,.75,.2,1);
+}
+body:has(.portfolio) .product-card:hover img{transform:scale(1.045)}
+body:has(.portfolio) .cta{
+  background:linear-gradient(120deg,#06141d,#0A2540 60%,#005B60)!important;
+}
+
+/* =========================================================
+   CONTACT | A welcoming, unified contact destination
+   ========================================================= */
+body:has(.contact-hero) .contact-hero{
+  background:
+    radial-gradient(circle at 75% 38%,rgba(0,180,216,.18),transparent 29%),
+    radial-gradient(circle at 8% 100%,rgba(0,91,96,.3),transparent 34%),
+    linear-gradient(135deg,#03090e,#0A2540)!important;
+}
+body:has(.contact-hero) .contact-section{
+  background:linear-gradient(180deg,#F3FAFB,#fff)!important;
+}
+body:has(.contact-hero) .contact-card{
+  border:1px solid rgba(0,91,96,.12);
+  border-radius:24px;
+  box-shadow:0 20px 65px rgba(10,37,64,.075);
+}
+body:has(.contact-hero) .contact-card h3{color:var(--navy)}
+body:has(.contact-hero) input,
+body:has(.contact-hero) textarea,
+body:has(.contact-hero) select{
+  border-radius:12px;
+  border:1px solid rgba(10,37,64,.16);
+  transition:border-color .25s ease,box-shadow .25s ease;
+}
+body:has(.contact-hero) input:focus,
+body:has(.contact-hero) textarea:focus,
+body:has(.contact-hero) select:focus{
+  outline:none;
+  border-color:var(--cyan);
+  box-shadow:0 0 0 4px rgba(0,180,216,.10);
+}
+
+/* Footer and page transitions */
+footer,.footer{border-top:1px solid rgba(155,216,206,.14)}
+body.ap-exit{opacity:0;transition:opacity .3s ease}
+@media(max-width:760px){
+  body:has(.principle-grid) .principle-grid,
+  body:has(.mission-grid) .mission-grid{grid-template-columns:1fr}
+  body:has(.contact-hero) .contact-grid{grid-template-columns:1fr}
+}
