@@ -98,3 +98,122 @@ a,button{ -webkit-tap-highlight-color:transparent }
 @media(prefers-reduced-motion:reduce){
   .arovia-motion-ready{opacity:1;transform:none}
 }
+
+
+/* =========================================================
+   HOMEPAGE | Molecular science hero
+   ========================================================= */
+#home.hero{
+  min-height:900px;
+  min-height:100svh;
+  padding-top:130px;
+  padding-bottom:110px;
+  background:
+    radial-gradient(ellipse at 76% 48%,rgba(0,180,216,.19),transparent 31%),
+    radial-gradient(ellipse at 8% 90%,rgba(0,91,96,.35),transparent 38%),
+    linear-gradient(135deg,#03090e 0%,#071b2b 52%,#06141d 100%);
+}
+#home.hero::before{
+  opacity:.075;
+  background-size:72px 72px;
+}
+#home.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.5;
+  background:
+    radial-gradient(circle at 72% 25%,rgba(155,216,206,.8) 0 1px,transparent 2px),
+    radial-gradient(circle at 88% 68%,rgba(0,180,216,.9) 0 2px,transparent 3px),
+    radial-gradient(circle at 61% 76%,rgba(155,216,206,.65) 0 1px,transparent 2px),
+    radial-gradient(circle at 94% 35%,rgba(155,216,206,.65) 0 1px,transparent 2px);
+  background-size:230px 210px,310px 280px,270px 240px,350px 300px;
+}
+#home .hero-content{max-width:1240px}
+#home .hero-tag{
+  width:max-content;
+  padding:10px 15px;
+  border:1px solid rgba(155,216,206,.22);
+  border-radius:999px;
+  background:rgba(255,255,255,.035);
+  color:rgba(243,250,251,.72);
+  backdrop-filter:blur(12px);
+}
+#home .hero-title{
+  max-width:900px;
+  font-size:clamp(68px,10.5vw,156px);
+  letter-spacing:-.095em;
+  line-height:.79;
+  text-wrap:balance;
+  text-shadow:0 14px 70px rgba(0,0,0,.18);
+}
+#home .hero-title span{
+  width:max-content;
+  max-width:100%;
+  margin-top:.12em;
+  color:transparent;
+  background:linear-gradient(100deg,#fff 4%,#9BD8CE 48%,#00B4D8 100%);
+  background-clip:text;
+  -webkit-background-clip:text;
+}
+#home .hero-description{
+  max-width:530px;
+  color:rgba(243,250,251,.68);
+  font-size:clamp(14px,1.15vw,17px);
+}
+#home .button-primary{
+  color:#03131b;
+  background:linear-gradient(115deg,#9BD8CE,#00B4D8)!important;
+  box-shadow:0 15px 50px rgba(0,180,216,.2);
+}
+#home .hero-secondary{color:rgba(243,250,251,.72)}
+#home .hero-secondary span{color:#9BD8CE}
+#home .hero-visual{
+  width:min(48vw,680px);
+  height:min(48vw,680px);
+  right:-4.5vw;
+  filter:drop-shadow(0 30px 90px rgba(0,180,216,.12));
+}
+#home .orbit.one{width:100%;height:100%;border-style:dashed;border-color:rgba(155,216,206,.22)!important}
+#home .orbit.two{width:72%;height:72%;border-color:rgba(0,180,216,.24)!important}
+#home .orbit.three{width:46%;height:46%;border-color:rgba(155,216,206,.30)!important}
+#home .hero-logo{
+  width:clamp(130px,14vw,190px);
+  height:clamp(130px,14vw,190px);
+  padding:25px;
+  background:rgba(255,255,255,.96);
+  box-shadow:0 0 0 12px rgba(255,255,255,.025),0 0 100px rgba(0,180,216,.25);
+}
+#home .hero-node{width:9px;height:9px}
+#home .trust-bar{
+  background:linear-gradient(90deg,#071b2b,#0A2540,#071b2b);
+  border-top:1px solid rgba(155,216,206,.10);
+  border-bottom:1px solid rgba(155,216,206,.10);
+}
+#home .trust-item{color:rgba(243,250,251,.82)}
+#home .trust-icon{color:#9BD8CE}
+#home .product-card{
+  border:1px solid rgba(0,91,96,.12);
+  border-radius:24px;
+  box-shadow:0 16px 50px rgba(10,37,64,.06);
+}
+#home .product-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 28px 70px rgba(10,37,64,.13);
+}
+@media(max-width:900px){
+  #home.hero{min-height:850px;padding-top:150px}
+  #home .hero-visual{width:420px;height:420px;right:-170px;top:64%;opacity:.58}
+  #home .hero-content{z-index:5}
+  #home .hero-title{font-size:clamp(64px,13vw,112px)}
+}
+@media(max-width:600px){
+  #home.hero{min-height:790px;padding-top:130px;padding-bottom:90px}
+  #home .hero-title{font-size:clamp(58px,15vw,88px)}
+  #home .hero-description{max-width:90%;font-size:14px}
+  #home .hero-actions{flex-wrap:wrap;gap:18px}
+  #home .hero-visual{width:340px;height:340px;right:-185px;top:68%;opacity:.42}
+  #home .hero-logo{width:118px;height:118px;padding:18px}
+}
