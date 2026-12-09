@@ -1,0 +1,362 @@
+/* AROVIA PHARMA | Shared visual system
+   One design language across Home, About, Products and Contact.
+*/
+:root{
+  --black:#03090e;
+  --dark:#06141d;
+  --dark-2:#0a202d;
+  --navy:#0A2540;
+  --teal:#005B60;
+  --teal-dark:#00484d;
+  --cyan:#00B4D8;
+  --mint:#9BD8CE;
+  --white:#ffffff;
+  --ice:#F3FAFB;
+  --soft:#e8f2f4;
+  --text:#12384f;
+  --muted:#69808b;
+  --line:rgba(9,42,61,.12);
+  --dark-line:rgba(255,255,255,.10);
+  --ease:cubic-bezier(.2,.75,.2,1);
+  --container:min(1240px,88vw);
+}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",sans-serif}
+h1,h2,h3,h4,.hero-title,.hero-copy h1{font-family:"Manrope",sans-serif}
+a,button{ -webkit-tap-highlight-color:transparent }
+:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+::selection{background:var(--cyan);color:#fff}
+
+/* Shared navigation polish, regardless of the original page class names. */
+.navbar,.nav{
+  transition:background .35s ease,border-color .35s ease,padding .35s ease;
+}
+.navbar.scrolled,.nav.scrolled{
+  background:rgba(6,20,29,.84)!important;
+  border-bottom:1px solid rgba(155,216,206,.16)!important;
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+}
+.nav-links a{transition:color .25s ease,opacity .25s ease}
+.nav-links a:hover{color:var(--mint)!important}
+.nav-links a::after{background:linear-gradient(90deg,var(--cyan),var(--mint))!important}
+
+/* Molecular atmosphere for the hero areas. Kept lightweight and CSS-only. */
+.hero,.contact-hero{
+  isolation:isolate;
+  background-color:var(--black);
+}
+.hero::after,.contact-hero::before{
+  pointer-events:none;
+}
+.hero .hero-content,.hero-inner,.contact-hero .hero-inner{z-index:2}
+.hero-visual,.hero-visual *,.hero-orb,.orbit{will-change:transform}
+.orbit,.hero-orb{border-color:rgba(155,216,206,.2)!important}
+.orbit::before,.orbit::after,.hero-orb-dot,.hero-node{
+  background:var(--cyan)!important;
+  box-shadow:0 0 22px rgba(0,180,216,.65)!important;
+}
+.hero-logo,.hero-mark,.hero-core{
+  box-shadow:0 0 90px rgba(0,180,216,.18),0 0 0 1px rgba(155,216,206,.16);
+}
+
+/* Consistent buttons and cards. */
+.button-primary,.btn-primary,.nav-contact:hover{
+  background:linear-gradient(115deg,var(--teal),var(--cyan))!important;
+  border-color:transparent!important;
+}
+.button-primary:hover,.btn-primary:hover{box-shadow:0 18px 48px rgba(0,180,216,.25)}
+.contact-card,.product-card,.value-card,.feature-card{
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .35s ease;
+}
+.contact-card:hover,.product-card:hover,.value-card:hover,.feature-card:hover{
+  border-color:rgba(0,180,216,.28);
+}
+
+/* A shared, quiet section divider language. */
+.section-label,.eyebrow{letter-spacing:.2em}
+.section-label::before{background:linear-gradient(90deg,var(--teal),var(--cyan))}
+
+/* Respect visitors who prefer reduced motion. */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
+
+
+/* Shared entrance motion */
+.arovia-motion-ready{
+  opacity:.01;
+  transform:translateY(22px);
+  transition:opacity .75s cubic-bezier(.2,.75,.2,1),transform .75s cubic-bezier(.2,.75,.2,1);
+}
+.arovia-motion-ready.arovia-in-view{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .arovia-motion-ready{opacity:1;transform:none}
+}
+
+
+/* =========================================================
+   HOMEPAGE | Molecular science hero
+   ========================================================= */
+#home.hero{
+  min-height:900px;
+  min-height:100svh;
+  padding-top:130px;
+  padding-bottom:110px;
+  background:
+    radial-gradient(ellipse at 76% 48%,rgba(0,180,216,.19),transparent 31%),
+    radial-gradient(ellipse at 8% 90%,rgba(0,91,96,.35),transparent 38%),
+    linear-gradient(135deg,#03090e 0%,#071b2b 52%,#06141d 100%);
+}
+#home.hero::before{
+  opacity:.075;
+  background-size:72px 72px;
+}
+#home.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.5;
+  background:
+    radial-gradient(circle at 72% 25%,rgba(155,216,206,.8) 0 1px,transparent 2px),
+    radial-gradient(circle at 88% 68%,rgba(0,180,216,.9) 0 2px,transparent 3px),
+    radial-gradient(circle at 61% 76%,rgba(155,216,206,.65) 0 1px,transparent 2px),
+    radial-gradient(circle at 94% 35%,rgba(155,216,206,.65) 0 1px,transparent 2px);
+  background-size:230px 210px,310px 280px,270px 240px,350px 300px;
+}
+#home .hero-content{max-width:1240px}
+#home .hero-tag{
+  width:max-content;
+  padding:10px 15px;
+  border:1px solid rgba(155,216,206,.22);
+  border-radius:999px;
+  background:rgba(255,255,255,.035);
+  color:rgba(243,250,251,.72);
+  backdrop-filter:blur(12px);
+}
+#home .hero-title{
+  max-width:900px;
+  font-size:clamp(68px,10.5vw,156px);
+  letter-spacing:-.095em;
+  line-height:.79;
+  text-wrap:balance;
+  text-shadow:0 14px 70px rgba(0,0,0,.18);
+}
+#home .hero-title span{
+  width:max-content;
+  max-width:100%;
+  margin-top:.12em;
+  color:transparent;
+  background:linear-gradient(100deg,#fff 4%,#9BD8CE 48%,#00B4D8 100%);
+  background-clip:text;
+  -webkit-background-clip:text;
+}
+#home .hero-description{
+  max-width:530px;
+  color:rgba(243,250,251,.68);
+  font-size:clamp(14px,1.15vw,17px);
+}
+#home .button-primary{
+  color:#03131b;
+  background:linear-gradient(115deg,#9BD8CE,#00B4D8)!important;
+  box-shadow:0 15px 50px rgba(0,180,216,.2);
+}
+#home .hero-secondary{color:rgba(243,250,251,.72)}
+#home .hero-secondary span{color:#9BD8CE}
+#home .hero-visual{
+  width:min(48vw,680px);
+  height:min(48vw,680px);
+  right:-4.5vw;
+  filter:drop-shadow(0 30px 90px rgba(0,180,216,.12));
+}
+#home .orbit.one{width:100%;height:100%;border-style:dashed;border-color:rgba(155,216,206,.22)!important}
+#home .orbit.two{width:72%;height:72%;border-color:rgba(0,180,216,.24)!important}
+#home .orbit.three{width:46%;height:46%;border-color:rgba(155,216,206,.30)!important}
+#home .hero-logo{
+  width:clamp(130px,14vw,190px);
+  height:clamp(130px,14vw,190px);
+  padding:25px;
+  background:rgba(255,255,255,.96);
+  box-shadow:0 0 0 12px rgba(255,255,255,.025),0 0 100px rgba(0,180,216,.25);
+}
+#home .hero-node{width:9px;height:9px}
+#home .trust-bar{
+  background:linear-gradient(90deg,#071b2b,#0A2540,#071b2b);
+  border-top:1px solid rgba(155,216,206,.10);
+  border-bottom:1px solid rgba(155,216,206,.10);
+}
+#home .trust-item{color:rgba(243,250,251,.82)}
+#home .trust-icon{color:#9BD8CE}
+#home .product-card{
+  border:1px solid rgba(0,91,96,.12);
+  border-radius:24px;
+  box-shadow:0 16px 50px rgba(10,37,64,.06);
+}
+#home .product-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 28px 70px rgba(10,37,64,.13);
+}
+@media(max-width:900px){
+  #home.hero{min-height:850px;padding-top:150px}
+  #home .hero-visual{width:420px;height:420px;right:-170px;top:64%;opacity:.58}
+  #home .hero-content{z-index:5}
+  #home .hero-title{font-size:clamp(64px,13vw,112px)}
+}
+@media(max-width:600px){
+  #home.hero{min-height:790px;padding-top:130px;padding-bottom:90px}
+  #home .hero-title{font-size:clamp(58px,15vw,88px)}
+  #home .hero-description{max-width:90%;font-size:14px}
+  #home .hero-actions{flex-wrap:wrap;gap:18px}
+  #home .hero-visual{width:340px;height:340px;right:-185px;top:68%;opacity:.42}
+  #home .hero-logo{width:118px;height:118px;padding:18px}
+}
+
+
+/* =========================================================
+   ABOUT | Purpose-led scientific storytelling
+   ========================================================= */
+body:has(.hero-grid) .hero,
+body:has(.principle-grid) .hero{
+  background:
+    radial-gradient(circle at 78% 36%,rgba(0,180,216,.17),transparent 28%),
+    radial-gradient(circle at 10% 90%,rgba(0,91,96,.26),transparent 35%),
+    linear-gradient(135deg,#03090e,#0A2540 70%,#06141d)!important;
+}
+body:has(.hero-grid) .hero-title{
+  background:linear-gradient(105deg,#fff 12%,#9BD8CE 68%,#00B4D8);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+body:has(.principle-grid) .principle-grid,
+body:has(.mission-grid) .mission-grid{gap:18px}
+body:has(.principle-grid) .principle-grid>*,
+body:has(.mission-grid) .mission-card,
+body:has(.value-list) .value{
+  border:1px solid rgba(0,180,216,.13);
+  border-radius:22px;
+  background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+  box-shadow:0 20px 55px rgba(3,9,14,.08);
+}
+body:has(.value-list) .value{padding:26px}
+body:has(.future) .future{
+  background:
+    radial-gradient(circle at 70% 45%,rgba(0,180,216,.16),transparent 28%),
+    linear-gradient(120deg,#06141d,#0A2540)!important;
+}
+body:has(.cta) .cta{
+  background:linear-gradient(115deg,#005B60,#0A2540 58%,#06141d)!important;
+}
+
+/* =========================================================
+   PRODUCTS | Clear catalogue hierarchy and product focus
+   ========================================================= */
+body:has(.portfolio) .hero{
+  background:
+    radial-gradient(circle at 78% 35%,rgba(0,180,216,.19),transparent 30%),
+    linear-gradient(130deg,#03090e,#0A2540 68%,#06141d)!important;
+}
+body:has(.portfolio) .hero h1,
+body:has(.portfolio) .hero-title{
+  color:#fff;
+  text-wrap:balance;
+}
+body:has(.portfolio) .hero h1 span,
+body:has(.portfolio) .hero-title span{
+  color:#9BD8CE;
+}
+body:has(.portfolio) .stats{
+  background:linear-gradient(90deg,#071b2b,#0A2540,#071b2b);
+  border-block:1px solid rgba(155,216,206,.12);
+}
+body:has(.portfolio) .stat-number{color:#9BD8CE}
+body:has(.portfolio) .portfolio{background:var(--ice)}
+body:has(.portfolio) .category{
+  padding-block:clamp(54px,7vw,90px);
+}
+body:has(.portfolio) .category:nth-of-type(even){
+  background:linear-gradient(180deg,#fff,#F3FAFB);
+}
+body:has(.portfolio) .category-title{
+  color:var(--navy);
+}
+body:has(.portfolio) .product-card{
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(10,37,64,.09);
+  border-radius:22px;
+  background:#fff;
+  box-shadow:0 14px 45px rgba(10,37,64,.055);
+}
+body:has(.portfolio) .product-card::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:3px;
+  background:linear-gradient(90deg,var(--teal),var(--cyan),var(--mint));
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .4s ease;
+}
+body:has(.portfolio) .product-card:hover::before{transform:scaleX(1)}
+body:has(.portfolio) .product-card:hover{
+  transform:translateY(-7px);
+  border-color:rgba(0,180,216,.28);
+  box-shadow:0 25px 65px rgba(10,37,64,.12);
+}
+body:has(.portfolio) .product-card img{
+  transition:transform .55s cubic-bezier(.2,.75,.2,1);
+}
+body:has(.portfolio) .product-card:hover img{transform:scale(1.045)}
+body:has(.portfolio) .cta{
+  background:linear-gradient(120deg,#06141d,#0A2540 60%,#005B60)!important;
+}
+
+/* =========================================================
+   CONTACT | A welcoming, unified contact destination
+   ========================================================= */
+body:has(.contact-hero) .contact-hero{
+  background:
+    radial-gradient(circle at 75% 38%,rgba(0,180,216,.18),transparent 29%),
+    radial-gradient(circle at 8% 100%,rgba(0,91,96,.3),transparent 34%),
+    linear-gradient(135deg,#03090e,#0A2540)!important;
+}
+body:has(.contact-hero) .contact-section{
+  background:linear-gradient(180deg,#F3FAFB,#fff)!important;
+}
+body:has(.contact-hero) .contact-card{
+  border:1px solid rgba(0,91,96,.12);
+  border-radius:24px;
+  box-shadow:0 20px 65px rgba(10,37,64,.075);
+}
+body:has(.contact-hero) .contact-card h3{color:var(--navy)}
+body:has(.contact-hero) input,
+body:has(.contact-hero) textarea,
+body:has(.contact-hero) select{
+  border-radius:12px;
+  border:1px solid rgba(10,37,64,.16);
+  transition:border-color .25s ease,box-shadow .25s ease;
+}
+body:has(.contact-hero) input:focus,
+body:has(.contact-hero) textarea:focus,
+body:has(.contact-hero) select:focus{
+  outline:none;
+  border-color:var(--cyan);
+  box-shadow:0 0 0 4px rgba(0,180,216,.10);
+}
+
+/* Footer and page transitions */
+footer,.footer{border-top:1px solid rgba(155,216,206,.14)}
+body.ap-exit{opacity:0;transition:opacity .3s ease}
+@media(max-width:760px){
+  body:has(.principle-grid) .principle-grid,
+  body:has(.mission-grid) .mission-grid{grid-template-columns:1fr}
+  body:has(.contact-hero) .contact-grid{grid-template-columns:1fr}
+}
